@@ -1,6 +1,14 @@
 {
   "updates": [
     {
+      "version": "4.4",
+      "date": "2026-09-08",
+      "description": {
+        "zh": "在 Contact Apollo 区域增加匿名留言入口和留言区。",
+        "en": "Added an anonymous Leave Comments entry and message area to the Contact Apollo section."
+      }
+    },
+    {
       "version": "4.3",
       "date": "2026-08-19",
       "description": {

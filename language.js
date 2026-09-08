@@ -84,7 +84,8 @@
         mountainMeta: "山野 / 清晨",
         mountainText: "沿山脊飞行，捕捉晨雾和风穿过地形的层次。",
         contactEyebrow: "Contact",
-        contactTitle: "一起看更高一点的世界"
+        contactTitle: "一起看更高一点的世界",
+        leaveComments: "匿名留言"
       },
       work: {
         eyebrow: "Aerial Work",
@@ -228,7 +229,8 @@
         mountainMeta: "Mountain / Morning",
         mountainText: "Flying along the ridge to capture morning mist and the shape of wind across terrain.",
         contactEyebrow: "Contact",
-        contactTitle: "Let's look at the world from a little higher up"
+        contactTitle: "Let's look at the world from a little higher up",
+        leaveComments: "Leave comments"
       },
       work: {
         eyebrow: "Aerial Work",

@@ -738,6 +738,7 @@ h3 {
 
 .contact {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 28px;
@@ -753,6 +754,73 @@ h3 {
   border-color: var(--paper);
   background: var(--paper);
   color: var(--accent-dark);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.contact .button.secondary {
+  border-color: rgba(255, 253, 248, 0.62);
+  background: rgba(255, 253, 248, 0.1);
+  color: var(--paper);
+}
+
+.contact .button.secondary:hover,
+.contact .button.secondary:focus-visible {
+  background: rgba(255, 253, 248, 0.18);
+  border-color: var(--paper);
+}
+
+.contact-comments {
+  flex: 1 0 100%;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 253, 248, 0.18);
+}
+
+.contact-comments[hidden] {
+  display: none;
+}
+
+.contact-comments-inner {
+  display: grid;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid rgba(255, 253, 248, 0.2);
+  border-radius: var(--radius-md);
+  background: rgba(255, 253, 248, 0.1);
+}
+
+.contact-comments-heading {
+  display: grid;
+  gap: 7px;
+}
+
+.contact-comments-heading h3 {
+  margin: 0;
+  color: var(--paper);
+  font-size: clamp(22px, 3vw, 30px);
+}
+
+.contact-comments .comment-note,
+.contact-comments .comment-status,
+.contact-comments .comment-empty,
+.contact-comments .anonymous-comment-form label,
+.contact-comments .anonymous-comment time {
+  color: rgba(255, 253, 248, 0.74);
+}
+
+.contact-comments .anonymous-comment {
+  border-color: rgba(255, 253, 248, 0.18);
+  background: rgba(255, 253, 248, 0.12);
+}
+
+.contact-comments .anonymous-comment strong,
+.contact-comments .anonymous-comment p {
+  color: var(--paper);
 }
 
 .site-footer {

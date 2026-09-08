@@ -228,7 +228,11 @@
         <p class="eyebrow" data-i18n="home.contactEyebrow">Contact</p>
         <h2 id="contact-title" data-i18n="home.contactTitle">一起看更高一点的世界</h2>
       </div>
-      <a class="button primary" href="mailto:apollo@example.com">apollo@example.com</a>
+      <div class="contact-actions">
+        <a class="button primary" href="mailto:apollo@example.com">apollo@example.com</a>
+        <button class="button secondary contact-comment-toggle" type="button" aria-expanded="false" aria-controls="contact-comments" data-contact-comment-toggle data-i18n="home.leaveComments">匿名留言</button>
+      </div>
+      <div class="contact-comments" id="contact-comments" data-contact-comments hidden></div>
     </section>
   </main>
 
@@ -241,5 +245,6 @@
   <script src="works-search.js"></script>
   <script src="works-sort.js"></script>
   <script src="loading.js"></script>
+  <script src="contact-comments.js"></script>
 </body>
 </html>
