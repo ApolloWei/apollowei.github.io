@@ -128,6 +128,7 @@
     if (window.apolloApplyRegionFilter) window.apolloApplyRegionFilter();
     if (window.apolloApplyWorkSort) window.apolloApplyWorkSort();
     if (window.apolloApplyWorkSearch) window.apolloApplyWorkSearch();
+    document.dispatchEvent(new Event("apollo:catalog-rendered"));
   }
   setupPreviewVideos();
   fetch("data/works.json", { cache: "no-store" }).then((response) => response.ok ? response.json() : { works: [] }).then((catalog) => {

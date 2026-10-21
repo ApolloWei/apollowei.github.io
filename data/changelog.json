@@ -1,6 +1,14 @@
 {
   "updates": [
     {
+      "version": "4.5",
+      "date": "2026-10-21",
+      "description": {
+        "zh": "新增年/月滚轮日历，按拍摄月份浏览视频封面，支持悬停预览、点击进入视频以及中英文和深色模式。",
+        "en": "Added a year/month calendar picker with video covers, hover previews, direct video links, bilingual labels and dark mode."
+      }
+    },
+    {
       "version": "4.4",
       "date": "2026-09-08",
       "description": {
