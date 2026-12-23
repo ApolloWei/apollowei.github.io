@@ -1,6 +1,14 @@
 {
   "updates": [
     {
+      "version": "4.8",
+      "date": "2026-12-23",
+      "description": {
+        "zh": "输入访问密码时提前加载最新视频的第一帧，进入大厅即可复用封面。",
+        "en": "Prepare the latest video's first frame on the password screen and reuse it as the hall poster."
+      }
+    },
+    {
       "version": "4.7",
       "date": "2026-12-23",
       "description": {

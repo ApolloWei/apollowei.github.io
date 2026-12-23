@@ -50,6 +50,11 @@
     article.querySelector("p").textContent = text(work.description);
     const previewVideo = article.querySelector("[data-preview-video]");
     if (previewVideo && work.videoPath) {
+      const poster = window.apolloFeatured.posterFor(work.videoPath);
+      if (poster) {
+        previewVideo.poster = poster;
+        previewVideo.preload = "none";
+      }
       const source = document.createElement("source");
       source.src = work.videoPath;
       source.type = "video/mp4";
@@ -87,12 +92,8 @@
       card.addEventListener("focusout", resetPreview);
     });
   }
-  function monthValue(work) { return Number((work.shootDate || "").replace("-", "")) || Number((work.createdAt || "").slice(0, 7).replace("-", "")) || 0; }
-  function newestWork() {
-    return works.slice().sort((a, b) => monthValue(b) - monthValue(a) || Date.parse(b.createdAt || "") - Date.parse(a.createdAt || ""))[0] || null;
-  }
   function updateFeaturedHero() {
-    const work = newestWork();
+    const work = window.apolloFeatured.newestWork(works);
     const hero = document.querySelector("[data-featured-hero]");
     const title = document.querySelector("[data-featured-title]");
     const video = document.querySelector("[data-featured-video]");
@@ -107,6 +108,9 @@
     const source = video.querySelector("source") || document.createElement("source");
     const src = work.videoPath;
     if (source.getAttribute("src") !== src) {
+      const poster = window.apolloFeatured.posterFor(src);
+      if (poster) video.poster = poster;
+      else video.removeAttribute("poster");
       source.src = src;
       source.type = "video/mp4";
       if (!source.parentNode) video.appendChild(source);

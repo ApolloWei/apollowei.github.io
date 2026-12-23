@@ -91,6 +91,55 @@
     window.location.replace(gateUrl());
   }
 
+  const frameKey = "apolloFeaturedFrame";
+  function newestWork(works) {
+    const month = work => Number((work.shootDate || "").replace("-", "")) ||
+      Number((work.createdAt || "").slice(0, 7).replace("-", "")) || 0;
+    return works.slice().sort((a, b) => month(b) - month(a) ||
+      Date.parse(b.createdAt || "") - Date.parse(a.createdAt || ""))[0];
+  }
+  function posterFor(path) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(frameKey));
+      return saved && saved.path === path && saved.poster.startsWith("data:image/jpeg;base64,") ? saved.poster : "";
+    } catch { return ""; }
+  }
+  window.apolloFeatured = { newestWork, posterFor };
+
+  async function prepareFeaturedFrame() {
+    if (navigator.connection?.saveData) return;
+    const response = await fetch("data/works.json", { cache: "no-cache" });
+    if (!response.ok) return;
+    const work = newestWork((await response.json()).works);
+    if (!work?.videoPath || posterFor(work.videoPath)) return;
+    const clip = document.createElement("video");
+    clip.muted = clip.playsInline = true;
+    clip.preload = "auto";
+    const stop = () => {
+      clearTimeout(timer);
+      clip.onloadeddata = clip.onerror = null;
+      clip.removeAttribute("src");
+      clip.load();
+      window.removeEventListener("pagehide", stop);
+    };
+    const timer = setTimeout(stop, 15000);
+    window.addEventListener("pagehide", stop, { once: true });
+    clip.onerror = stop;
+    clip.onloadeddata = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        const scale = Math.min(1, 960 / Math.max(clip.videoWidth, clip.videoHeight));
+        canvas.width = Math.round(clip.videoWidth * scale);
+        canvas.height = Math.round(clip.videoHeight * scale);
+        canvas.getContext("2d").drawImage(clip, 0, 0, canvas.width, canvas.height);
+        sessionStorage.setItem(frameKey, JSON.stringify({ path: work.videoPath, poster: canvas.toDataURL("image/jpeg", 0.8) }));
+      } catch {
+        // Video playback still works when the browser disallows frame storage.
+      } finally { stop(); }
+    };
+    clip.src = work.videoPath;
+  }
+
   async function initGate() {
     const form = document.querySelector("[data-password-form]");
     const input = document.querySelector("[data-password-input]");
@@ -102,6 +151,7 @@
       return;
     }
 
+    prepareFeaturedFrame().catch(() => {});
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (await passwordMatches(input.value, passwordHash)) {
