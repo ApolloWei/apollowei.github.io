@@ -1,5 +1,6 @@
 {
   "updates": [
+    {"version":"4.9","date":"2026-12-23","description":{"zh":"现有和新上传视频使用第一帧图片封面，大厅优先加载首屏并按需加载作品列表。","en":"Use first-frame posters for existing and new films, prioritizing the featured film and loading gallery covers near the viewport."}},
     {
       "version": "4.8",
       "date": "2026-12-23",

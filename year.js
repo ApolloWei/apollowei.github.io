@@ -68,9 +68,11 @@
     link.href = film.href;
     const clip = document.createElement("video");
     clip.muted = clip.loop = clip.playsInline = true;
-    clip.preload = "metadata";
-    clip.src = film.videoPath + "#t=0.1";
-    const play = () => { if (!reduced.matches) clip.play().catch(() => {}); };
+    clip.preload = "none";
+    if (film.posterPath) { clip.loading = "lazy"; clip.poster = film.posterPath; }
+    if (!film.posterPath) { clip.preload = "metadata"; clip.src = film.videoPath; }
+    const play = () => { if (!clip.src) clip.src = film.videoPath;
+      if (!reduced.matches) clip.play().catch(() => {}); };
     const reset = () => { clip.pause(); clip.currentTime = 0.1; };
     link.onmouseenter = link.onfocus = play;
     link.onmouseleave = link.onblur = reset;
@@ -94,6 +96,8 @@
     get("years").setAttribute("aria-label", t("拍摄年份", "Shooting year"));
     for (const button of get("years").children) button.setAttribute("aria-pressed", String(button.textContent === selected));
     if (video.getAttribute("src") !== last.videoPath) {
+      if (last.posterPath) video.poster = last.posterPath;
+      else video.removeAttribute("poster");
       video.src = last.videoPath;
       if (!reduced.matches) video.play().catch(updateMotion);
     }
@@ -132,7 +136,7 @@
     // The original Swiss film has its own static page and like key.
     if (!works.some(f => f.videoPath === "assets/videos/switzerland-field.mp4")) {
       films.push({ id: "work/switzerland-field", href: "work/switzerland-field.html",
-        title: { zh: "瑞士·稻田", en: "Switzerland's Field" }, videoPath: "assets/videos/switzerland-field.mp4",
+        title: { zh: "瑞士·稻田", en: "Switzerland's Field" }, videoPath: "assets/videos/switzerland-field.mp4", posterPath: "assets/covers/switzerland-field.webp",
         shootDate: "2026-07", createdAt: "2026-07-17", region: "europe" });
     }
     films.sort((a, b) => a.shootDate.localeCompare(b.shootDate) || Date.parse(a.createdAt) - Date.parse(b.createdAt));

@@ -111,6 +111,15 @@
     const response = await fetch("data/works.json", { cache: "no-cache" });
     if (!response.ok) return;
     const work = newestWork((await response.json()).works);
+    if (work?.posterPath) {
+      const link = document.createElement("link");
+      link.rel = "preload";
+      link.as = "image";
+      link.fetchPriority = "high";
+      link.href = work.posterPath;
+      document.head.appendChild(link);
+      return;
+    }
     if (!work?.videoPath || posterFor(work.videoPath)) return;
     const clip = document.createElement("video");
     clip.muted = clip.playsInline = true;

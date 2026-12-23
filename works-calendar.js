@@ -61,8 +61,10 @@
         video.loop = true;
         video.playsInline = true;
         // Decode a frame on mobile too, without starting audible playback.
-        video.preload = "auto";
-        const play = () => { video.play().catch(() => {}); };
+        video.preload = "none";
+        if (video.dataset.poster) video.poster = video.dataset.poster;
+        else if (video.dataset.src) { video.src = video.dataset.src; video.preload = "metadata"; }
+        const play = () => { if (!video.src && video.dataset.src) video.src = video.dataset.src; video.play().catch(() => {}); };
         const reset = () => {
           video.pause();
           if (video.readyState > 0) video.currentTime = 0;

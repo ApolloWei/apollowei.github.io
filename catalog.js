@@ -50,19 +50,28 @@
     article.querySelector("p").textContent = text(work.description);
     const previewVideo = article.querySelector("[data-preview-video]");
     if (previewVideo && work.videoPath) {
-      const poster = window.apolloFeatured.posterFor(work.videoPath);
-      if (poster) {
-        previewVideo.poster = poster;
-        previewVideo.preload = "none";
-      }
-      const source = document.createElement("source");
-      source.src = work.videoPath;
-      source.type = "video/mp4";
-      previewVideo.appendChild(source);
-      previewVideo.load();
+      previewVideo.preload = "none";
+      previewVideo.dataset.src = work.videoPath;
+      previewVideo.dataset.poster = work.posterPath || "";
     }
     return article;
   }
+  const coverObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      loadCover(entry.target);
+      coverObserver.unobserve(entry.target);
+    }
+  }, { rootMargin: "320px 0px" }) : null;
+
+  function loadCover(video) {
+    if (video.dataset.poster) video.poster = video.dataset.poster;
+    else if (!video.src && video.dataset.src) {
+      video.preload = "metadata";
+      video.src = video.dataset.src;
+    }
+  }
+
   function setupPreviewVideos() {
     document.querySelectorAll("[data-preview-video]").forEach((video) => {
       if (video.dataset.previewReady) return;
@@ -71,11 +80,14 @@
 
       video.dataset.previewReady = "true";
       video.muted = true;
+      if (coverObserver) coverObserver.observe(video);
+      else loadCover(video);
       video.addEventListener("loadedmetadata", () => {
         video.currentTime = 0;
       }, { once: true });
 
       function playPreview() {
+        if (!video.src && video.dataset.src) video.src = video.dataset.src;
         video.classList.add("is-playing");
         video.play().catch(() => {});
       }
@@ -108,7 +120,7 @@
     const source = video.querySelector("source") || document.createElement("source");
     const src = work.videoPath;
     if (source.getAttribute("src") !== src) {
-      const poster = window.apolloFeatured.posterFor(src);
+      const poster = work.posterPath || window.apolloFeatured.posterFor(src);
       if (poster) video.poster = poster;
       else video.removeAttribute("poster");
       source.src = src;
@@ -120,6 +132,8 @@
     video.play().catch(() => {});
   }
   function render() {
+    updateFeaturedHero();
+    document.querySelectorAll(".dynamic-work video").forEach(video => coverObserver?.unobserve(video));
     document.querySelectorAll(".dynamic-work").forEach((node) => node.remove());
     works.forEach((work) => {
       const panel = ensurePanel(work.region);
@@ -127,7 +141,6 @@
       const grid = document.querySelector(".work-grid");
       if (grid) grid.appendChild(renderWorkCard(work));
     });
-    updateFeaturedHero();
     setupPreviewVideos();
     if (window.apolloApplyRegionFilter) window.apolloApplyRegionFilter();
     if (window.apolloApplyWorkSort) window.apolloApplyWorkSort();

@@ -16,6 +16,7 @@
         "en": "This is an aerial photo of Qiandao Lake. It uses a very high and unique perspective to overlook Qiandao Lake. Standing high and looking far, the Qiandao Lake captured from a height is very different from what you see while sitting on a boat."
       },
       "videoPath": "assets/videos/qiandao-lake-1784294304223.mp4",
+      "posterPath": "assets/covers/qiandao-lake-1784294304223.webp",
       "createdAt": "2026-07-17T13:18:29.222Z",
       "gear": "DJI Mini 3 Pro",
       "shootDate": "2026-02"
@@ -36,6 +37,7 @@
         "en": "This is a popular small lighthouse located in Qiandao Lake Scenic Area, Hangzhou. It will be very beautiful and romantic during sunset time."
       },
       "videoPath": "assets/videos/hangzhou-little-lighthouse-1784295162123.mp4",
+      "posterPath": "assets/covers/hangzhou-little-lighthouse-1784295162123.webp",
       "createdAt": "2026-07-17T13:32:49.907Z",
       "shootDate": "2026-02",
       "gear": "Drone Camera"
@@ -57,6 +59,7 @@
       },
       "gear": "DJI Mini 3 Pro",
       "videoPath": "assets/videos/mount-rigi-1784433729040.mp4",
+      "posterPath": "assets/covers/mount-rigi-1784433729040.webp",
       "createdAt": "2026-07-19T04:02:15.523Z",
       "shootDate": "2026-07"
     },
@@ -77,6 +80,7 @@
       },
       "gear": "DJI Mini 3 Pro",
       "videoPath": "assets/videos/longli-bridge-1784434650143.mp4",
+      "posterPath": "assets/covers/longli-bridge-1784434650143.webp",
       "createdAt": "2026-07-19T04:17:33.807Z",
       "shootDate": "2024-07"
     },
@@ -97,6 +101,7 @@
       },
       "gear": "DJI Mini 3 Pro",
       "videoPath": "assets/videos/guizhou-s-field-1784438684417.mp4",
+      "posterPath": "assets/covers/guizhou-s-field-1784438684417.webp",
       "createdAt": "2026-07-19T05:24:52.688Z",
       "shootDate": "2026-07"
     },
@@ -117,6 +122,7 @@
       },
       "gear": "DJI Mini 5 Pro",
       "videoPath": "assets/videos/rice-fragrance-1784438850169.mp4",
+      "posterPath": "assets/covers/rice-fragrance-1784438850169.webp",
       "createdAt": "2026-07-19T05:27:41.705Z",
       "shootDate": "2026-05"
     },
@@ -137,6 +143,7 @@
       },
       "gear": "DJI Mini 3 Pro",
       "videoPath": "assets/videos/grindwald-switzerland-1784627723184.mp4",
+      "posterPath": "assets/covers/grindwald-switzerland-1784627723184.webp",
       "createdAt": "2026-07-21T09:55:33.064Z",
       "shootDate": "2025-07"
     }
