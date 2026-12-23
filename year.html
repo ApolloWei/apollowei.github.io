@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN" class="auth-locked">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apollo | 年度回忆</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="year.css">
+  <script>window.APOLLO_PROTECTED = true;</script>
+  <script src="auth.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="hall.html" data-i18n-aria-label="nav.homeLabel">Apollo</a>
+    <nav class="nav" data-i18n-aria-label="nav.label">
+      <a href="hall.html#works" data-i18n="nav.works">作品</a>
+      <div class="language-switch" data-i18n-aria-label="language.switchLabel">
+        <button type="button" data-lang-button="zh">中文</button>
+        <button type="button" data-lang-button="en">EN</button>
+      </div>
+      <button class="theme-toggle" type="button" data-theme-toggle><span data-theme-icon aria-hidden="true"></span></button>
+    </nav>
+  </header>
+  <main>
+    <p id="status" role="status"></p>
+    <div id="review" hidden>
+      <section class="reel">
+        <video muted playsinline loop preload="metadata"></video>
+        <div class="reel-copy">
+          <div id="years" role="group"></div>
+          <h1><span id="year"></span><span data-i18n="home.yearReview">年度回忆</span></h1>
+          <div class="reel-controls">
+            <a id="featured"></a>
+            <button id="motion" type="button"></button>
+          </div>
+        </div>
+      </section>
+      <div class="archive">
+        <dl id="stats"></dl>
+        <p id="popular" aria-live="polite"></p>
+        <h2 id="timeline"></h2>
+        <div id="months"></div>
+      </div>
+    </div>
+  </main>
+  <script src="language.js"></script>
+  <script src="year.js"></script>
+</body>
+</html>

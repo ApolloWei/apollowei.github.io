@@ -1,6 +1,14 @@
 {
   "updates": [
     {
+      "version": "4.6",
+      "date": "2026-12-23",
+      "description": {
+        "zh": "新增年度回忆，按拍摄年份回看航拍作品、拍摄足迹和累计获赞最多的作品。",
+        "en": "Added Year in Review with films by shooting year, flight highlights and the most liked films to date."
+      }
+    },
+    {
       "version": "4.5",
       "date": "2026-10-21",
       "description": {

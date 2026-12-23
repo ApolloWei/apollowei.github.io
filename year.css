@@ -1,0 +1,85 @@
+#status { margin: 12vh 6vw; }
+.reel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  background: #1f312e;
+  color: white;
+}
+.reel video, .reel::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.reel::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, #06151394, transparent 90%), linear-gradient(0deg, #04131085, transparent 60%);
+}
+.reel-copy {
+  padding: 40px 6vw;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  min-height: clamp(406px, 57svh, 680px);
+  gap: 24px;
+}
+.reel h1 {
+  margin: auto 0 0;
+  color: white;
+  font-size: 38px;
+  line-height: 1.2;
+}
+#year { display: block; font: 110px/1 Georgia, serif; }
+#years, .reel-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+.reel button, #featured {
+  min-height: 44px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  border: 1px solid #ffffff90;
+  background: #06141170;
+  border-radius: 32px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.reel button { font: inherit; }
+#motion { width: 44px; padding: 0; }
+.reel button[aria-pressed=true], .reel button:hover, #featured:hover { background: white; color: #182321; }
+.archive { width: min(88%, 1160px); margin: auto; padding-bottom: 100px; }
+#stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 36px 0 24px; }
+#stats div { display: flex; flex-direction: column-reverse; align-items: center; justify-content: end; gap: 6px; }
+#stats div + div { border-left: 1px solid var(--line); }
+#stats dd { margin: 0; font: 46px/1 Georgia, serif; }
+#stats dt { color: var(--muted); font-size: 14px; }
+#popular { text-align: center; line-height: 2; color: var(--muted); min-height: 32px; }
+#popular a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+#timeline { margin: 56px 0 24px; font-size: 30px; }
+#months section { border-top: 1px solid var(--line); display: grid; grid-template-columns: 16% 1fr; padding: 28px 0; }
+#months h3 { font-size: 20px; }
+#months section div { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+#months video { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: var(--line); border-radius: var(--radius-sm); display: block; margin-bottom: 12px; }
+#months a { overflow-wrap: anywhere; }
+#months a:hover { color: var(--accent); }
+@media (max-width: 820px) {
+  #months section { display: block; }
+  #months section div { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .nav { gap: 12px; }
+}
+@media (max-width: 540px) {
+  #year { font-size: 82px; }
+  .reel h1 { font-size: 28px; }
+  .reel-copy { padding-block: 24px; }
+  #stats dt { font-size: 12px; }
+  #months section div { grid-template-columns: minmax(0,1fr); }
+  .reel button { padding-inline: 14px; }
+  #featured { overflow-wrap: anywhere; max-width: 100%; }
+  .reel-controls { max-width: 100%; }
+}
