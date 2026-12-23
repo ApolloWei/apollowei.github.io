@@ -1,6 +1,14 @@
 {
   "updates": [
     {
+      "version": "4.7",
+      "date": "2026-12-23",
+      "description": {
+        "zh": "大厅新增独立的年度回忆按钮，点击后打开回顾页。",
+        "en": "Added a dedicated Year in Review button to the hall."
+      }
+    },
+    {
       "version": "4.6",
       "date": "2026-12-23",
       "description": {
